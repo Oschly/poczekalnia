@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/poczekalnia
+    username: user
+    password: 123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database: postgresql
+    show-sql: true
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      platform: postgres
+      mode: always
+
+qms:
+  app:
+    jwtSecret: ${JWT_SECRET}
+    jwtExpirationMs: 86400000
+
+smsapi:
+  access:
+    token: ${SMSAPI_TOKEN}
+
+push:
+  apns:
+    p8-path: classpath:certificates/apns.p8
+    team-id: ${P8_TEAM_ID}
+    p8-key-id: ${P8_KEY_ID}
+    bundle-id: me.oschly.Poczekalnia
+    production: false
