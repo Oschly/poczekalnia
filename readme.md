@@ -58,7 +58,7 @@ Usprawnienie kolejek do wizyt u lekarza poprzez cyfryzację procesu rezerwacji.
 - Spring Boot 3.4.3
 - Spring Data JPA
 - Spring Security
-- PostgreSQL 17
+- H2
 - Docker
 - JWT (jjwt 0.12.6)
 - ModelMapper 3.2.0
