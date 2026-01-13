@@ -1,6 +1,5 @@
 package org.qms.services;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.qms.exception.NoEntriesException;
@@ -45,13 +44,4 @@ public class PatientService {
         return modelMapper.map(patient, PatientResponse.class);
     }
 
-    // Update notification status for a specified patient
-    @Transactional
-    public void updateNotificationPreference(Long patientId, boolean notificationsEnabled) {
-        Patient patient = patientRepository.findById(patientId)
-                .orElseThrow(() -> new NotFoundException("Patient with id " + patientId + " not found"));
-
-        patient.setSmsNotificationsEnabled(notificationsEnabled);
-        patientRepository.save(patient);
-    }
 }

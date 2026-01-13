@@ -56,22 +56,4 @@ public class GlobalExceptionHandler {
                 .build();
         return new ResponseEntity<>(errorStatus, HttpStatus.UNPROCESSABLE_ENTITY);
     }
-
-    @ExceptionHandler({SmsApiException.class})
-    public ResponseEntity<ErrorStatus> handleSmsApiException(QmsException exception){
-        ErrorStatus errorStatus = ErrorStatus.builder()
-                .code(exception.getErrorCode())
-                .message(exception.getMessage())
-                .build();
-        return new ResponseEntity<>(errorStatus, HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-
-    @ExceptionHandler({NotificationsDisabledException.class})
-    public ResponseEntity<ErrorStatus> handleNotificationsDisabledException(QmsException exception){
-        ErrorStatus errorStatus = ErrorStatus.builder()
-                .code(exception.getErrorCode())
-                .message(exception.getMessage())
-                .build();
-        return new ResponseEntity<>(errorStatus, HttpStatus.CONFLICT);
-    }
 }

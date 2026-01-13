@@ -2,14 +2,14 @@ package org.qms.services;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.modelmapper.ModelMapper;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.modelmapper.ModelMapper;
+import org.qms.exception.NotFoundException;
 import org.qms.model.Doctor;
 import org.qms.model.Visit;
 import org.qms.pojo.response.visit.VisitResponse;
-import org.qms.repositories.DoctorRepository;
-import org.qms.repositories.PatientRepository;
 import org.qms.repositories.VisitRepository;
 
 import java.util.Collections;
@@ -24,17 +24,13 @@ class VisitServiceTest {
     private ModelMapper modelMapper;
     @Mock
     private VisitRepository visitRepository;
-    @Mock
-    private NotificationService notificationService;
-    @Mock
-    private PatientRepository patientRepository;
-    @Mock
-    private DoctorRepository doctorRepository;
+
+    @InjectMocks
+    private VisitService visitService;
 
     @Test
     void getPatientVisits_returnsMappedList() {
-        VisitService svc = new VisitService(modelMapper, visitRepository, notificationService, patientRepository, doctorRepository);
-
+        // Given
         Visit visit = new Visit();
         visit.setId(10L);
 
@@ -47,9 +43,42 @@ class VisitServiceTest {
         VisitResponse mapped = new VisitResponse();
         when(modelMapper.map(visit, VisitResponse.class)).thenReturn(mapped);
 
-        var resp = svc.getPatientVisits(1L);
+        // When
+        var resp = visitService.getPatientVisits(1L);
+
+        // Then
         assertEquals(mapped, resp.visits.getFirst());
         assertEquals(10L, resp.visits.getFirst().getVisitId().longValue());
         assertEquals(2L, resp.visits.getFirst().getDoctorId().longValue());
+    }
+
+    @Test
+    void cancelVisit_success_deletesVisit() {
+        // Given
+        Long visitId = 1L;
+        when(visitRepository.existsById(visitId)).thenReturn(true);
+
+        // When
+        visitService.cancelVisit(visitId);
+
+        // Then
+        verify(visitRepository).existsById(visitId);
+        verify(visitRepository).deleteById(visitId);
+    }
+
+    @Test
+    void cancelVisit_notFound_throwsNotFoundException() {
+        // Given
+        Long visitId = 999L;
+        when(visitRepository.existsById(visitId)).thenReturn(false);
+
+        // When/Then
+        NotFoundException exception = assertThrows(
+                NotFoundException.class,
+                () -> visitService.cancelVisit(visitId)
+        );
+        assertTrue(exception.getMessage().contains("Visit with id 999 not found"));
+        verify(visitRepository).existsById(visitId);
+        verify(visitRepository, never()).deleteById(any());
     }
 }

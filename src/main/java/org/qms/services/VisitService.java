@@ -18,8 +18,6 @@ import org.qms.repositories.PatientRepository;
 import org.qms.repositories.VisitRepository;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -28,7 +26,6 @@ public class VisitService {
 
     private final ModelMapper modelMapper;
     private final VisitRepository visitRepository;
-    private final NotificationService notificationService;
     private final PatientRepository patientRepository;
     private final DoctorRepository doctorRepository;
 
@@ -53,13 +50,11 @@ public class VisitService {
             visit.setDoctor(doctorRepository.getDoctorById(visitRequest.getDoctorId()));
             visit.setDateStart(visitRequest.getDateStart());
             visit.setDateEnd(visitRequest.getDateEnd());
-            visit.setReminderSent(false);
         } catch (Exception e) {
             throw new ConversionErrorException("Failed to convert visitRequest to Visit");
         }
 
         Visit savedVisit = visitRepository.save(visit);
-        scheduleSmsReminder(savedVisit);
 
         VisitResponse visitResponse = new VisitResponse();
         visitResponse.setVisitId(savedVisit.getId());
@@ -70,21 +65,12 @@ public class VisitService {
         return visitResponse;
     }
 
-    // Schedule when sms reminder should be sent to patient
-    private void scheduleSmsReminder(Visit visit) {
-        LocalDateTime reminderTime = visit.getDateStart()
-                //.minusDays(1) Notifications scheduled to be sent 1 day before the visit at 8:00, for test purposes set to 1 minute before
-                //.withHour(8)
-                //.withMinute(0);
-                .minusMinutes(1);
-
-        notificationService.scheduleSmsReminder(
-                visit.getPatient().getId(),
-                "Przypomnienie o wizycie u " + visit.getDoctor().getUser().getName() + " " + visit.getDoctor().getUser().getSurname() +
-                        " dnia " + visit.getDateStart().format(DateTimeFormatter.ISO_LOCAL_DATE) +
-                        " o " + visit.getDateStart().format(DateTimeFormatter.ISO_LOCAL_TIME),
-                reminderTime
-        );
+    // Cancel a visit
+    public void cancelVisit(Long id) {
+        if (!visitRepository.existsById(id)){
+            throw new NotFoundException("Visit with id " + id + " not found");
+        }
+        visitRepository.deleteById(id);
     }
 
     // Get all visits for a specified day

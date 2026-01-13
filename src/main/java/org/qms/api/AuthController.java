@@ -2,6 +2,11 @@ package org.qms.api;
 
 import java.util.HashSet;
 import java.util.Set;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.annotation.security.PermitAll;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +23,7 @@ import org.qms.security.jwt.JwtUtils;
 import org.qms.security.services.UserDetailsImpl;
 import org.qms.services.UserService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -41,9 +47,12 @@ public class AuthController {
     private final JwtUtils jwtUtils;
     private final UserService userService;
 
-    @PostMapping("/login")
+    @PostMapping(value = "/login", produces = MediaType.TEXT_PLAIN_VALUE)
     @PermitAll
-    public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
+    @Operation(summary = "Authenticate user and return JWT token")
+    @ApiResponse(responseCode = "200", description = "OK",
+            content = @Content(mediaType = MediaType.TEXT_PLAIN_VALUE, schema = @Schema(implementation = String.class)))
+    public ResponseEntity<String> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
 
         Authentication authentication = authenticationManager
                 .authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword()));
@@ -56,6 +65,7 @@ public class AuthController {
     }
 
     @GetMapping("/me")
+    @Operation(security = @SecurityRequirement(name = "bearerAuth"))
     public ResponseEntity<UserDetailsResponse> getCurrentUserDetails() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -65,10 +75,10 @@ public class AuthController {
 
     @PostMapping("/register/patient")
     @PermitAll
-    public ResponseEntity<?> registerPatient(@Valid @RequestBody PatientRegisterRequest request) {
+    public ResponseEntity<MessageResponse> registerPatient(@Valid @RequestBody PatientRegisterRequest request) {
         ResponseEntity<?> validationError = validateRegistration(request);
         if (validationError != null) {
-            return validationError;
+            return new ResponseEntity<>((MessageResponse) validationError.getBody(), validationError.getStatusCode());
         }
 
         QmsUser user = new QmsUser(
@@ -99,10 +109,10 @@ public class AuthController {
 
     @PostMapping("/register/doctor")
     @PermitAll
-    public ResponseEntity<?> registerDoctor(@Valid @RequestBody DoctorRegisterRequest request) {
+    public ResponseEntity<MessageResponse> registerDoctor(@Valid @RequestBody DoctorRegisterRequest request) {
         ResponseEntity<?> validationError = validateRegistration(request);
         if (validationError != null) {
-            return validationError;
+            return new ResponseEntity<>((MessageResponse) validationError.getBody(), validationError.getStatusCode());
         }
 
         QmsUser user = new QmsUser(

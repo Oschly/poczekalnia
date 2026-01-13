@@ -17,10 +17,6 @@ public class Patient {
 
     private String pesel;
 
-    private boolean smsNotificationsEnabled = true;
-
-    private boolean pushNotificationsEnabled = true;
-
     @OneToOne
     @JoinColumn(name = "userId")
     private QmsUser user;

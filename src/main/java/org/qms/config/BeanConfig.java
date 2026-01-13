@@ -14,10 +14,7 @@ public class BeanConfig {
         ModelMapper mapper = new ModelMapper();
         mapper.getConfiguration()
                 .setMatchingStrategy(MatchingStrategies.STRICT);
-
-        mapper.createTypeMap(Patient.class, PatientResponse.class)
-                .addMapping(Patient::isSmsNotificationsEnabled, PatientResponse::setSmsNotificationsEnabled);
-
+        mapper.createTypeMap(Patient.class, PatientResponse.class);
         return mapper;
     }
 }

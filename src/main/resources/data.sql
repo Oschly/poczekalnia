@@ -22,11 +22,11 @@ VALUES  (2, 1),
         (4, 6),
         (4, 7);
 
-INSERT INTO patients (user_id, pesel, sms_notifications_enabled, push_notifications_enabled)
-VALUES  (1, '99999999999', true, true),
-        (2,'12314245242', true, true),
-        (3, '11323231232', true, true),
-        (4, '0031454343242', true, true);
+INSERT INTO patients (user_id, pesel)
+VALUES  (1, '99999999999'),
+        (2,'12314245242'),
+        (3, '11323231232'),
+        (4, '0031454343242');
 
 INSERT INTO doctors (user_id, job_id_number, specialization)
 VALUES  (5, '971', 'Pediatra'),
@@ -39,9 +39,3 @@ VALUES  ('2026-04-03 09:00:00.000000', '2026-04-03 08:00:00.000000', 1, 1, 1),
         ('2026-04-03 12:00:00.000000', '2026-04-03 11:00:00.000000', 1, 3, 1),
         ('2026-04-03 12:00:00.000000', '2026-04-03 11:00:00.000000', 2, 4, 2),
         ('2026-04-03 12:00:00.000000', '2026-04-03 11:00:00.000000', 3, 5, 3);
-
-SELECT setval(pg_get_serial_sequence('visits', 'id'), (SELECT MAX(id) FROM visits), true);
-SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT MAX(id) FROM users), true);
-SELECT setval(pg_get_serial_sequence('doctors', 'id'), (SELECT MAX(id) FROM doctors), true);
-SELECT setval(pg_get_serial_sequence('patients', 'id'), (SELECT MAX(id) FROM patients), true);
-SELECT setval(pg_get_serial_sequence('roles', 'id'), (SELECT MAX(id) FROM roles), true);

@@ -11,9 +11,6 @@ version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
-    maven {
-        url 'https://labs.smsapi.com/maven/'
-    }
 }
 
 dependencies {
@@ -23,20 +20,13 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.security:spring-security-crypto'
-    implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
-    implementation("org.springframework.boot:spring-boot-configuration-processor")
-    implementation 'org.postgresql:postgresql'
     implementation 'org.modelmapper:modelmapper:3.2.0'
     implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.6")
-    implementation 'org.slf4j:slf4j-api'
-    implementation 'com.eatthepath:pushy:0.14.2'
-    implementation 'io.netty:netty-tcnative-boringssl-static'
-    implementation 'org.conscrypt:conscrypt-openjdk-uber:2.5.2'
 
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
-    runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'com.h2database:h2'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
@@ -45,7 +35,6 @@ dependencies {
 
     annotationProcessor 'org.projectlombok:lombok:1.18.32'
 
-    api 'pl.smsapi:smsapi-lib:2.5'
 }
 
 compileJava {
@@ -55,4 +44,3 @@ compileJava {
 test {
     useJUnitPlatform()
 }
-

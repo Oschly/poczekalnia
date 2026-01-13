@@ -1,7 +1,6 @@
-package org.qms.controllers;
+package org.qms.api;
 
 import org.junit.jupiter.api.Test;
-import org.qms.api.PatientController;
 import org.qms.pojo.response.user.PatientListResponse;
 import org.qms.services.PatientService;
 import org.springframework.beans.factory.annotation.Autowired;

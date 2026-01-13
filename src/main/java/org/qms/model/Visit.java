@@ -30,11 +30,4 @@ public class Visit {
 
     @DateTimeFormat
     private LocalDateTime dateEnd;
-
-    @Column(name = "reminder_sent")
-    private Boolean reminderSent = false;
-
-    public boolean isReminderSent() {
-        return reminderSent;
-    }
 }

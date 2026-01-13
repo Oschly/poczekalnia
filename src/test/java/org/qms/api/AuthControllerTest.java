@@ -1,4 +1,4 @@
-package org.qms.controllers;
+package org.qms.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @AutoConfigureMockMvc(addFilters = false)
-@WebMvcTest(org.qms.api.AuthController.class)
+@WebMvcTest(AuthController.class)
 class AuthControllerTest {
 
     @Autowired
