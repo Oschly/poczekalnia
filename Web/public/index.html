@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Zarządzania Wizytami</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Poczekalnia - System Zarządzania Wizytami</h1>
+        <p id="headerSubtitle">Panel Pacjenta</p>
+      </div>
+
+      <div class="content">
+        <div id="loginScreen">
+          <h2 style="margin-bottom: 30px; text-align: center; color: #333">
+            Logowanie
+          </h2>
+          <div id="loginAlert"></div>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginUsername">Nazwa użytkownika</label>
+              <input type="text" id="loginUsername" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Hasło</label>
+              <input type="password" id="loginPassword" required />
+            </div>
+            <button type="submit">Zaloguj się</button>
+          </form>
+          <div class="switch-form">
+            Nie masz konta? <a href="#" id="showRegister">Zarejestruj się</a>
+          </div>
+        </div>
+
+        <div id="registerScreen" class="hidden">
+          <h2 style="margin-bottom: 30px; text-align: center; color: #333">
+            Rejestracja Pacjenta
+          </h2>
+          <div id="registerAlert"></div>
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="regUsername">Nazwa użytkownika</label>
+              <input
+                type="text"
+                id="regUsername"
+                minlength="3"
+                maxlength="20"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input type="email" id="regEmail" maxlength="50" required />
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Telefon</label>
+              <input type="tel" id="regPhone" required />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Hasło</label>
+              <input
+                type="password"
+                id="regPassword"
+                minlength="6"
+                maxlength="40"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="regName">Imię</label>
+              <input type="text" id="regName" required />
+            </div>
+            <div class="form-group">
+              <label for="regSurname">Nazwisko</label>
+              <input type="text" id="regSurname" required />
+            </div>
+            <div class="form-group">
+              <label for="regPesel">PESEL</label>
+              <input
+                type="text"
+                id="regPesel"
+                pattern="\d{11}"
+                maxlength="11"
+                required
+              />
+            </div>
+            <button type="submit">Zarejestruj się</button>
+          </form>
+          <div class="switch-form">
+            Masz już konto? <a href="#" id="showLogin">Zaloguj się</a>
+          </div>
+        </div>
+
+        <div id="patientPanel" class="hidden">
+          <div class="user-info">
+            <div class="user-name" id="userName"></div>
+            <div class="user-email" id="userEmail"></div>
+            <button class="btn-secondary btn-small logout-btn" id="logoutBtn">
+              Wyloguj się
+            </button>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="info">Moje dane</button>
+            <button class="tab" data-tab="visits">Moje wizyty</button>
+            <button class="tab" data-tab="newVisit">Nowa wizyta</button>
+          </div>
+
+          <div id="tabInfo" class="tab-content">
+            <h3 style="margin-bottom: 20px">Informacje o pacjencie</h3>
+            <div class="info-card">
+              <div class="info-row">
+                <span class="info-label">ID Pacjenta:</span>
+                <span class="info-value" id="patientId">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">PESEL:</span>
+                <span class="info-value" id="patientPesel">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Telefon:</span>
+                <span class="info-value" id="patientPhone">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Powiadomienia SMS:</span>
+                <span class="info-value" id="patientSms">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Powiadomienia Push:</span>
+                <span class="info-value" id="patientPush">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tabVisits" class="tab-content hidden">
+            <h3 style="margin-bottom: 20px">Lista wizyt</h3>
+            <div id="visitsList"></div>
+          </div>
+
+          <div id="tabNewVisit" class="tab-content hidden">
+            <h3 style="margin-bottom: 20px">Rezerwacja wizyty</h3>
+            <div id="newVisitAlert"></div>
+            <form id="newVisitForm">
+              <div class="form-group">
+                <label for="visitDoctor">Wybierz lekarza</label>
+                <select id="visitDoctor" required>
+                  <option value="">-- Wybierz lekarza --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="visitDate">Data wizyty</label>
+                <input type="date" id="visitDate" required />
+              </div>
+              <div class="form-group">
+                <label for="visitTimeStart">Godzina rozpoczęcia</label>
+                <input type="time" id="visitTimeStart" required />
+              </div>
+              <div class="form-group">
+                <label for="visitTimeEnd">Godzina zakończenia</label>
+                <input type="time" id="visitTimeEnd" required />
+              </div>
+              <button type="submit">Zarezerwuj wizytę</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
