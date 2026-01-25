@@ -1,5 +1,9 @@
 # Poczekalnia
 
+**Dokumenty:**
+- [SRS (Specyfikacja wymagań)](srs.md)
+- [Instrukcja wdrożeniowa](deployment_instruction.md)
+
 ## Spis treści
 
 - [O projekcie](#o-projekcie)
@@ -72,7 +76,9 @@ Usprawnienie kolejek do wizyt u lekarza poprzez cyfryzację procesu rezerwacji.
 - Docker Compose - orkiestracja
 
 ### Frontend
-TODO
+- Statyczna aplikacja Web (HTML/CSS/JavaScript) w folderze `Web/`
+- Frontend jest uruchamiany jako osobny serwer HTTP przez **Caddy**
+- Może być skonteneryzowany przez **Docker** (obraz w `Web/Dockerfile`)
 
 ## Architektura
 
