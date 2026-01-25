@@ -18,6 +18,8 @@ Niniejszy dokument opisuje uruchomienie (wdrożenie) rozwiązania **Poczekalnia*
 - Gradle Wrapper (w repo jest `gradlew` / `gradlew.bat`)
 - przeglądarka (Chrome/Firefox)
 
+> Uwaga: w przypadku wariantu bez dockera, trzeba skorzystać z brancha projektu `feature/windows`. Nanosi on poprawki do konfiguracji serwera http pod Windowsa
+
 ### 1.2 Wariant Docker
 - Docker
 
